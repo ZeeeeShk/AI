@@ -1,0 +1,72 @@
+#Develop an elementary chatbot for any suitable customer interaction application. 
+
+import re
+
+# ---------------------------------------------------------
+# 1. Chatbot Logic Function
+# ---------------------------------------------------------
+def chatbot_response(user_input):
+    # Standardize input: lowercase and remove extra spaces
+    user_input = user_input.lower().strip()
+    
+    # Dictionary mapping regex patterns to responses
+    # \b ensures we match whole words only
+    responses = {
+        r"\b(hello|hi|hey)\b": "Hello! Welcome to RedBus. How can I assist you today?",
+        r"\b(how are you)\b": "I'm doing great! I'm here to help you book your bus tickets.",
+        r"\b(book|booking|ticket)\b": "Sure! Please provide your departure and destination cities to check availability.",
+        r"\b(cancel|cancellation)\b": "You can cancel your ticket from the 'My Bookings' section on our app or website.",
+        r"\b(refund|refunds)\b": "Refunds are processed within 5-7 working days after a successful cancellation.",
+        r"\b(offer|offers|discount|discounts)\b": "We have exciting discounts! Use code 'BUS10' to get 10% off on your first booking.",
+        r"\b(track|tracking|location)\b": "Bus tracking is available 1 hour before the scheduled departure time.",
+        r"\b(price|fare|cost)\b": "Ticket prices vary by route and bus type. Please specify your travel route.",
+        r"\b(support|customer care|number|contact)\b": "You can contact our 24/7 customer care at 1800-123-1234.",
+        r"\b(payment|pay|upi|card)\b": "We accept all major payment methods including UPI, Credit/Debit cards, and Net Banking.",
+        r"\b(bye|exit|thanks|thank you)\b": "You're welcome! Goodbye and safe travels!"
+    }
+    
+    # Iterate through the dictionary to find a matching pattern
+    for pattern, response in responses.items():
+        if re.search(pattern, user_input):
+            return response
+            
+    # Default response if no keywords are matched
+    return "I'm sorry, I couldn't understand that. You can ask about booking, refunds, tracking, or offers."
+
+# ---------------------------------------------------------
+# 2. Main Interaction Loop
+# ---------------------------------------------------------
+def main():
+    print("===============================================")
+    print("       WELCOME TO REDBUS CUSTOMER SUPPORT      ")
+    print("===============================================")
+    print("Type 'exit' or 'bye' to end the conversation.")
+    print("Try asking about: Booking, Refunds, Offers, or Tracking.")
+    print("-----------------------------------------------")
+
+    while True:
+        # Get input from the console
+        user_message = input("You: ")
+        
+        # Check for exit condition to break the loop
+        if user_message.lower() in ["bye", "exit"]:
+            print("Chatbot: Goodbye! Safe travels!")
+            break
+            
+        # Get and print the chatbot's response
+        response = chatbot_response(user_message)
+        print("Chatbot:", response)
+
+if __name__ == "__main__":
+    main()
+
+
+Input:
+Hi
+how are you
+I want to book a bus ticket
+What is the refund status?
+Are there any offers?
+How can I track bus?
+give me customer care number
+exit
